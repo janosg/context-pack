@@ -1,0 +1,7 @@
+# Deterministic source conversion for the `/kb-add` knowledge-base skill (no LLM in the loop, so it
+# is cheap, reproducible, and faithful). Install with `uv sync --group kb`.
+[dependency-groups]
+kb = [
+    "docling>=2",        # PDFs, papers, office docs, images → markdown
+    "trafilatura>=1.12", # web articles → main-content markdown
+]
