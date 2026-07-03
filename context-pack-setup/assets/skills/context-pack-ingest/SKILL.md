@@ -1,14 +1,14 @@
 ---
-name: kb-ingest
+name: context-pack-ingest
 description: >
   Compile captured sources in kb/ into the wiki — write the literature note, create/update synthesized
   wiki concept pages with cross-links, and refresh the index and log. Use when the user wants to
-  "ingest", "compile", "process", or "digest into the wiki" a source previously added with /kb-add.
-  Takes a slug, or --all to process every source still marked status: captured.
+  "ingest", "compile", "process", or "digest into the wiki" a source previously added with
+  /context-pack-add. Takes a slug, or --all to process every source still marked status: captured.
 disable-model-invocation: true
 ---
 
-# kb-ingest — compile raw → wiki
+# context-pack-ingest — compile raw → wiki
 
 Turn captured raw sources into durable, synthesized knowledge. This is the **compile** step and the
 heaviest skill: it writes the faithful literature note, then folds its content into cross-linked
@@ -76,4 +76,5 @@ For each target source:
   rather than ballooning by source. (See "Granularity" in the contract.)
 - **Append, don't overwrite, timelines.** Summaries are rewritten; timelines only grow.
 - Prefer **fewer, trusted pages** over many shallow ones (50 > 5,000).
-- Leave broken-link cleanup and orphan detection to `/kb-lint`, but don't knowingly create either.
+- Leave broken-link cleanup and orphan detection to `/context-pack-lint`, but don't knowingly create
+  either.

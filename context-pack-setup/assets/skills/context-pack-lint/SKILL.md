@@ -1,5 +1,5 @@
 ---
-name: kb-lint
+name: context-pack-lint
 description: >
   Health-check the knowledge base in kb/ and report (optionally fix) problems — broken or missing
   links, orphan pages, OKF conformance violations, sources stuck at status: captured, stale pages,
@@ -8,7 +8,7 @@ description: >
 disable-model-invocation: true
 ---
 
-# kb-lint — health check the knowledge base
+# context-pack-lint — health check the knowledge base
 
 Find and report the bookkeeping problems that accumulate in a wiki. By default **report** a
 punch-list; only fix items the user approves (mechanical fixes can be offered up front).
@@ -34,7 +34,7 @@ Run these across `kb/` (use `grep`/`find`; read pages where judgment is needed):
    `status: stub` pages that were never fleshed out.
 7. **Contradictions.** Pages making claims that conflict with each other; surface both with links.
 8. **Gaps.** Concepts referenced (linked) but with no page, or obvious missing neighbors. Optionally
-   suggest a web search or a `/kb-add` to fill them.
+   suggest a web search or a `/context-pack-add` to fill them.
 
 ## Output
 

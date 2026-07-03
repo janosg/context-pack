@@ -1,7 +1,7 @@
 # Knowledge Base Index
 
 The routing table for the KB. One bullet per concept, with its one-sentence `description`.
-`/kb-ask` reads this first. Sections below mirror the wiki categories plus `Sources`.
+`/context-pack-ask` reads this first. Sections below mirror the wiki categories plus `Sources`.
 
 ## Concepts
 

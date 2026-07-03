@@ -1,20 +1,21 @@
 ---
-name: kb-setup
+name: context-pack-setup
 description: >
   Use when the user wants to set up / scaffold / provision a knowledge base in the current repo
-  (e.g. "set up a KB", "install the kb skills", "kb-setup"). Scaffolds the kb/ OKF bundle, installs
-  the kb-add/kb-ingest/kb-ask/kb-digest/kb-lint skills into .claude/skills/, wires the uv `kb`
-  converter group, and interviews for the KB's domain and page categories. Idempotent: re-run to
-  repair a partial setup; never overwrites existing content.
+  (e.g. "set up a KB", "install the context pack skills", "context-pack-setup"). Scaffolds the kb/
+  OKF bundle, installs the context-pack-add/context-pack-ingest/context-pack-ask/context-pack-digest/
+  context-pack-lint skills into .claude/skills/, wires the uv `kb` converter group, and interviews
+  for the KB's domain and page categories. Idempotent: re-run to repair a partial setup; never
+  overwrites existing content.
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Bash
 ---
 
-# kb-setup — provision a knowledge base in this repo
+# context-pack-setup — provision a knowledge base in this repo
 
 Stand up the full knowledge-base machinery in the current repository: the `kb/` Open Knowledge
-Format (OKF) bundle, the five primitive `kb-*` skills, and the `uv` converter group. Then interview
-the user for the KB's domain so the contract is personalized.
+Format (OKF) bundle, the five primitive `context-pack-*` skills, and the `uv` converter group. Then
+interview the user for the KB's domain so the contract is personalized.
 
 This skill is the **thin Claude Code installer** for a portable core. Everything it writes into the
 repo (`kb/` + `.claude/skills/`) is plain markdown + POSIX shell with **no Claude-Code-specific
@@ -31,13 +32,13 @@ the contract and primitives are copied **byte-exact** (no model paraphrasing).
 
 - Assets live at `${CLAUDE_SKILL_DIR}/assets`. If `CLAUDE_SKILL_DIR` is unset, **abort** with a
   clear message: the skill isn't installed correctly — install it first (see `install.sh` in the
-  `kb-tool` repo, or `cp -r kb-setup ~/.claude/skills/`).
+  `context-pack` repo, or `cp -r context-pack-setup ~/.claude/skills/`).
 - Target = the current working directory (the repo to provision).
 - Detect what already exists so you can report created-vs-skipped and skip the interview on repair:
   ```bash
   test -d "${CLAUDE_SKILL_DIR}/assets" || echo "MISSING ASSETS — aborting"
   test -f kb/README.md && echo "kb/README.md exists (repair run)"
-  ls .claude/skills/ 2>/dev/null | grep -E '^kb-' || echo "no kb-* skills yet"
+  ls .claude/skills/ 2>/dev/null | grep -E '^context-pack-' || echo "no context-pack-* skills yet"
   test -f pyproject.toml && grep -q 'kb *=' pyproject.toml && echo "pyproject has a kb group"
   ```
 
@@ -53,7 +54,8 @@ not re-ask. Put both questions in a single message:
   accept or override. **Reject** any category name colliding with a reserved entry (`index`, `log`,
   `inbox`, `raw`, `sources`).
 
-Do **not** ask for sources or chain ingestion — capture is a separate, explicit step (`/kb-add`).
+Do **not** ask for sources or chain ingestion — capture is a separate, explicit step
+(`/context-pack-add`).
 
 ### 3. Scaffold the bundle (idempotent)
 
@@ -88,9 +90,9 @@ personalized). Use `Edit` on `kb/README.md`:
 
 - **Inject the domain** into the marker block. Replace the line between the markers:
   ```
-  <!-- KB-SETUP:DOMAIN -->
+  <!-- CONTEXT-PACK-SETUP:DOMAIN -->
   The KB is scoped to **{{DOMAIN_SENTENCE}}**.
-  <!-- /KB-SETUP:DOMAIN -->
+  <!-- /CONTEXT-PACK-SETUP:DOMAIN -->
   ```
   Substitute `{{DOMAIN_SENTENCE}}` with the user's sentence (or a visible `TODO` if skipped). Keep
   the marker comments — they make future re-personalization mechanical.
@@ -111,13 +113,13 @@ personalized). Use `Edit` on `kb/README.md`:
 cpn() { cp -n "$1" "$2" 2>/dev/null || true; }
 
 mkdir -p .claude/skills
-for s in kb-add kb-ingest kb-ask kb-digest kb-lint; do
+for s in context-pack-add context-pack-ingest context-pack-ask context-pack-digest context-pack-lint; do
   mkdir -p ".claude/skills/$s"
   cpn "${CLAUDE_SKILL_DIR}/assets/skills/$s/SKILL.md" ".claude/skills/$s/SKILL.md"
 done
 ```
-`cpn` skips any same-named skill already present. **Never** install `kb-init` or `kb-setup` into
-the target — the target ends with exactly the five primitives.
+`cpn` skips any same-named skill already present. **Never** install `kb-init` or `context-pack-setup`
+into the target — the target ends with exactly the five primitives.
 
 ### 6. Wire the `kb` converter group
 
@@ -135,8 +137,8 @@ to inspect, then `Edit`/`Write`):
   that table.
 - **Has no `[dependency-groups]`** → append the whole block from the asset file.
 - **Non-Python / non-`uv` repo** → still write the minimal `pyproject.toml`, and **warn** that the
-  converters need `uv` installed; without it the `kb-add`/`kb-ingest` skills fall back to LLM
-  transcription (slower, less faithful).
+  converters need `uv` installed; without it the `context-pack-add`/`context-pack-ingest` skills fall
+  back to LLM transcription (slower, less faithful).
 
 **Never run `uv sync`** — leave dependency installation to the user.
 
@@ -146,8 +148,9 @@ Summarize:
 - **Created vs skipped** for: the `kb/` tree, each of the five skills, and `pyproject.toml`
   (created / kb-group inserted / already present).
 - The **domain** captured (or the `TODO` flag) and the **categories** used.
-- **Next steps:** `uv sync --group kb`; then `/kb-add <url-or-file>` → `/kb-ingest <slug>` →
-  `/kb-ask "…"`; and "re-run `/kb-setup` to repair a partial setup."
+- **Next steps:** `uv sync --group kb`; then `/context-pack-add <url-or-file>` →
+  `/context-pack-ingest <slug>` → `/context-pack-ask "…"`; and "re-run `/context-pack-setup` to
+  repair a partial setup."
 
 ## Rules
 
@@ -156,5 +159,6 @@ Summarize:
 - **Portability hard rule:** nothing written into the target repo (`kb/`, `.claude/skills/`,
   `pyproject.toml`) may contain a `${CLAUDE_…}` token. Those files are tool-agnostic markdown/shell.
 - **Byte-exact core:** the contract and the five primitives are copied, never regenerated.
-- The target ends with **five** skills (`kb-add`, `kb-ingest`, `kb-ask`, `kb-digest`, `kb-lint`) —
-  not `kb-init`, not `kb-setup`.
+- The target ends with **five** skills (`context-pack-add`, `context-pack-ingest`,
+  `context-pack-ask`, `context-pack-digest`, `context-pack-lint`) — not `kb-init`, not
+  `context-pack-setup`.

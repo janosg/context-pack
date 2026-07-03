@@ -1,18 +1,18 @@
 ---
-name: kb-add
+name: context-pack-add
 description: >
   Register a source (URL, local file path, or DOI) into the knowledge base under kb/ — convert it
   into raw/ and create a sources/ stub. Use when the user wants to "add", "save", "capture", or
-  "drop" a blog post, paper, repo, video, or doc into the KB. Does NOT synthesize; run /kb-ingest
-  afterward to compile it into the wiki.
+  "drop" a blog post, paper, repo, video, or doc into the KB. Does NOT synthesize; run
+  /context-pack-ingest afterward to compile it into the wiki.
 disable-model-invocation: true
 ---
 
-# kb-add — capture a source
+# context-pack-add — capture a source
 
 Register one source into the knowledge base. This is the cheap, reversible **capture** step: it
 stores the faithful raw material and creates a placeholder note, but performs **no synthesis** (that
-is `/kb-ingest`).
+is `/context-pack-ingest`).
 
 ## First: the contract
 
@@ -48,13 +48,13 @@ pointed at something in `kb/inbox/`, use that. If no source is given, ask for on
    the one-sentence `description`. Append a `**Creation**` entry to today's date group in `kb/log.md`
    (newest-first).
 5. **Report.** Tell the user the slug, where the raw payload landed, and that it is `captured` and
-   ready for `/kb-ingest <slug>`.
+   ready for `/context-pack-ingest <slug>`.
 
 ## Rules
 
 - Never write into `wiki/` here — that is ingestion.
 - `raw/` is the **immutable, faithful original**: convert deterministically, write once, never edit
-  or summarize it. Summaries belong in `sources/` (written by `/kb-ingest`).
+  or summarize it. Summaries belong in `sources/` (written by `/context-pack-ingest`).
 - Keep the source `type` faithful; don't invent metadata you can't verify.
 - If conversion/fetch fails (network, unsupported format), still create the stub and `meta.yaml` with
   the URL, and note that the payload must be added manually.
